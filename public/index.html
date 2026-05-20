@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MAYOR MD — Your Personal WhatsApp Bot</title>
+<link rel="icon" href="/assets/mayor-md.jpg" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="bg-particles"></div>
+
+<header>
+  <img src="/assets/mayor-md.jpg" alt="Mayor MD" class="logo" />
+  <h1>MAYOR MD <span class="crown">👑</span></h1>
+  <p class="tagline">Your free personal WhatsApp bot — connect in 60 seconds</p>
+</header>
+
+<main>
+  <div id="capacity-banner" class="hidden capacity-banner">
+    ⚠️ We're at capacity right now. Please try again later.
+  </div>
+
+  <div id="connect-stage">
+    <div class="tab-bar">
+      <button class="tab active" data-tab="pair">📱 Pairing Code</button>
+      <button class="tab" data-tab="qr">🔲 QR Code</button>
+    </div>
+
+    <section id="pair-panel" class="panel active">
+      <p class="panel-intro">Enter your WhatsApp number to get a pairing code.</p>
+      <input id="phone-pair" type="tel" placeholder="e.g. 2348012345678" maxlength="15" />
+      <p class="hint">Country code, no <code>+</code>, no spaces.</p>
+      <button id="get-code-btn">Connect via Pairing Code</button>
+    </section>
+
+    <section id="qr-panel" class="panel">
+      <p class="panel-intro">Enter your WhatsApp number then scan the QR.</p>
+      <input id="phone-qr" type="tel" placeholder="e.g. 2348012345678" maxlength="15" />
+      <p class="hint">We need this just to track your session.</p>
+      <button id="get-qr-btn">Connect via QR Code</button>
+    </section>
+  </div>
+
+  <section id="code-stage" class="hidden">
+    <p class="code-label">Your pairing code:</p>
+    <div id="code-value" class="code-box">────────</div>
+    <ol class="steps">
+      <li>Open WhatsApp on your phone</li>
+      <li><b>Settings → Linked Devices → Link a Device</b></li>
+      <li>Tap <b>Link with phone number instead</b></li>
+      <li>Enter the code above</li>
+    </ol>
+    <p class="timer">⏱ <span id="countdown">60</span>s remaining</p>
+    <button class="secondary" id="code-cancel">Cancel</button>
+  </section>
+
+  <section id="qr-stage" class="hidden">
+    <p class="code-label">Scan with WhatsApp:</p>
+    <img id="qr-img" alt="QR Code" />
+    <ol class="steps">
+      <li>Open WhatsApp on your phone</li>
+      <li><b>Settings → Linked Devices → Link a Device</b></li>
+      <li>Scan the QR code above</li>
+    </ol>
+    <button class="secondary" id="qr-cancel">Cancel</button>
+  </section>
+
+  <section id="success-stage" class="hidden">
+    <div class="success-icon">✅</div>
+    <h2>You're Connected!</h2>
+    <p class="result-intro">Mayor-MD is now running on your WhatsApp.</p>
+
+    <div class="next-steps">
+      <p>👉 In any WhatsApp chat, type:</p>
+      <div class="code-inline">.help</div>
+      <p>to see all available commands.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><span class="info-label">Your number</span><span class="info-val" id="connected-phone">—</span></div>
+      <div class="info-card"><span class="info-label">Status</span><span class="info-val">🟢 Online</span></div>
+    </div>
+
+    <button id="disconnect-btn" class="danger">Disconnect</button>
+  </section>
+
+  <section id="error-stage" class="hidden">
+    <div class="error-icon">❌</div>
+    <p id="error-msg"></p>
+    <button class="secondary" id="error-back">Try Again</button>
+  </section>
+</main>
+
+<section class="features-grid">
+  <h2 class="features-title">What you get</h2>
+  <div class="feature-cards">
+    <div class="feature"><span class="feature-icon">👥</span><span>Group commands</span></div>
+    <div class="feature"><span class="feature-icon">👁️</span><span>View-once unlock</span></div>
+    <div class="feature"><span class="feature-icon">🎵</span><span>TikTok downloader</span></div>
+    <div class="feature"><span class="feature-icon">🤖</span><span>AI chatbot</span></div>
+    <div class="feature"><span class="feature-icon">🟢</span><span>Auto-online</span></div>
+    <div class="feature"><span class="feature-icon">👋</span><span>Welcome messages</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>👑 <b>MAYOR MD</b> — Public WhatsApp bot service</p>
+  <p class="small">Use at your own risk. Bot activity may risk your WhatsApp account.</p>
+  <p class="small">We don't sell or share your session data. Disconnect anytime.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

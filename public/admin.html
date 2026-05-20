@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — Mayor-MD</title>
+<link rel="icon" href="/assets/mayor-md.jpg" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="bg-particles"></div>
+
+<div class="admin-wrap">
+  <div class="admin-header">
+    <div class="admin-title">
+      <img src="/assets/mayor-md.jpg" alt="" />
+      <div>
+        <h1>MAYOR MD ADMIN</h1>
+        <p class="tagline" style="margin:0;font-size:0.8rem;">Control Panel</p>
+      </div>
+    </div>
+    <a href="/admin/logout" class="logout-link">Logout →</a>
+  </div>
+
+  <div class="stats-grid" id="stats-grid"></div>
+
+  <div class="actions-bar">
+    <button id="refresh-btn" class="secondary">↻ Refresh</button>
+    <button id="toggle-signups-btn" class="secondary">Toggle Signups</button>
+    <a href="/" class="logout-link" style="margin-left:auto;align-self:center">View Public Site →</a>
+  </div>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Live</th>
+        <th>Connected</th>
+        <th>Messages</th>
+        <th>Last Seen</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="users-tbody">
+      <tr><td colspan="7" style="text-align:center;color:var(--text-dim)">Loading...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function fmt(ts) {
+  if (!ts) return "—";
+  const d = new Date(ts);
+  return d.toLocaleString();
+}
+
+function fmtMB(n) {
+  return (n / 1024 / 1024).toFixed(1) + " MB";
+}
+
+function fmtUptime(secs) {
+  const d = Math.floor(secs / 86400);
+  const h = Math.floor((secs % 86400) / 3600);
+  const m = Math.floor((secs % 3600) / 60);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+}
+
+async function loadStats() {
+  const r = await fetch("/admin/api/stats");
+  const s = await r.json();
+  $("stats-grid").innerHTML = `
+    <div class="stat-card"><div class="stat-label">Live Bots</div><div class="stat-val">${s.live.total}</div></div>
+    <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-val">${s.db.total || 0}</div></div>
+    <div class="stat-card"><div class="stat-label">Connected</div><div class="stat-val">${s.db.connected || 0}</div></div>
+    <div class="stat-card"><div class="stat-label">Banned</div><div class="stat-val">${s.db.banned || 0}</div></div>
+    <div class="stat-card"><div class="stat-label">Capacity</div><div class="stat-val">${s.capacity}</div></div>
+    <div class="stat-card"><div class="stat-label">RAM</div><div class="stat-val">${fmtMB(s.memory.rss)}</div></div>
+    <div class="stat-card"><div class="stat-label">Uptime</div><div class="stat-val">${fmtUptime(s.uptime)}</div></div>
+    <div class="stat-card"><div class="stat-label">Signups</div><div class="stat-val" style="font-size:1.1rem">${s.acceptSignups ? "🟢 Open" : "🔴 Closed"}</div></div>
+  `;
+}
+
+async function loadUsers() {
+  const r = await fetch("/admin/api/users");
+  const users = await r.json();
+  if (!users.length) {
+    $("users-tbody").innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-dim)">No users yet.</td></tr>`;
+    return;
+  }
+  $("users-tbody").innerHTML = users.map((u) => `
+    <tr>
+      <td>+${u.phone}</td>
+      <td><span class="status-pill status-${u.status}">${u.status}</span></td>
+      <td><span class="status-pill status-${u.liveStatus === 'connected' ? 'connected' : 'disconnected'}">${u.liveStatus}</span></td>
+      <td>${fmt(u.connected_at)}</td>
+      <td>${u.msg_count || 0}</td>
+      <td>${fmt(u.last_seen)}</td>
+      <td class="row-actions">
+        ${u.banned ? `<button class="secondary" onclick="action('${u.phone}','unban')">Unban</button>` : `<button class="danger" onclick="action('${u.phone}','ban')">Ban</button>`}
+        <button class="secondary" onclick="action('${u.phone}','kick')">Kick</button>
+        <button class="danger" onclick="action('${u.phone}','delete')">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+async function action(phone, what) {
+  if (what === "delete" && !confirm(`Permanently delete +${phone}?`)) return;
+  await fetch(`/admin/api/user/${phone}/${what}`, { method: "POST" });
+  refresh();
+}
+
+async function refresh() {
+  await loadStats();
+  await loadUsers();
+}
+
+$("refresh-btn").addEventListener("click", refresh);
+$("toggle-signups-btn").addEventListener("click", async () => {
+  await fetch("/admin/api/toggle-signups", { method: "POST" });
+  refresh();
+});
+
+refresh();
+setInterval(refresh, 10000); // auto-refresh every 10s
+</script>
+</body>
+</html>

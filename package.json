@@ -1,0 +1,22 @@
+{
+  "name": "mayor-md-service",
+  "version": "1.0.0",
+  "description": "Mayor-MD multi-tenant WhatsApp bot service — public pairing site, admin panel, hosts 50+ bots from one process",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.9",
+    "@hapi/boom": "^10.0.1",
+    "express": "^4.21.1",
+    "express-session": "^1.18.1",
+    "better-sqlite3": "^11.5.0",
+    "pino": "^9.5.0",
+    "qrcode": "^1.5.4",
+    "axios": "^1.7.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

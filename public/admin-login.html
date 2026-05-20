@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login — Mayor-MD</title>
+<link rel="icon" href="/assets/mayor-md.jpg" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="bg-particles"></div>
+<header>
+  <img src="/assets/mayor-md.jpg" alt="Mayor MD" class="logo" />
+  <h1>ADMIN <span class="crown">👑</span></h1>
+  <p class="tagline">Mayor-MD Control Panel</p>
+</header>
+
+<main>
+  <form action="/admin/login" method="POST">
+    <input type="text" name="user" placeholder="Username" required autofocus />
+    <input type="password" name="pass" placeholder="Password" required style="margin-top:10px" />
+    <button type="submit">Log In</button>
+    <p id="err" class="hint" style="text-align:center;margin-top:12px;color:#ffaaaa"></p>
+  </form>
+</main>
+
+<script>
+  if (new URLSearchParams(location.search).get("error")) {
+    document.getElementById("err").textContent = "Invalid credentials";
+  }
+</script>
+</body>
+</html>
